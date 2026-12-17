@@ -16,6 +16,7 @@ function App() {
   });
 
   const [newHabit, setNewHabit] = useState("");
+  const today = new Date().toLocaleDateString("en-CA");
 
   const addHabit = () => {
     const name = newHabit.trim();
@@ -38,8 +39,6 @@ function App() {
     setHabits(habits.filter((habit) => habit.name !== habitToDelete));
   };
   const markDone = (habitName) => {
-    const today = new Date().toLocaleDateString("en-CA");
-
     setHabits(
       habits.map((habit) => {
         if (habit.name === habitName && !habit.completedDates.includes(today)) {
@@ -66,6 +65,12 @@ function App() {
         {habits.map((habit) => (
           <li key={habit.name}>
             {habit.name}
+            {habit.completedDates.includes(today) && <span> ✓ Done today</span>}
+            <span>
+              {" "}
+              Completed {habit.completedDates.length}{" "}
+              {habit.completedDates.length === 1 ? "time" : "times"}
+            </span>
             <button onClick={() => deleteHabit(habit.name)}>Delete</button>
             <button onClick={() => markDone(habit.name)}>Done Today</button>
           </li>
