@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { useState, useEffect } from "react";
+import "./styles.css";
 
 function App() {
   const [habits, setHabits] = useState(() => {
@@ -54,25 +55,44 @@ function App() {
   }, [habits]);
 
   return (
-    <div>
+    <div className="app">
       <h1>My Habits</h1>
-      <input
-        value={newHabit}
-        onChange={(event) => setNewHabit(event.target.value)}
-      ></input>
-      <button onClick={addHabit}>Add Habit</button>
-      <ul>
+
+      <div className="add-habit">
+        <input
+          placeholder="New habit..."
+          value={newHabit}
+          onChange={(event) => setNewHabit(event.target.value)}
+        />
+        <button onClick={addHabit}>Add Habit</button>
+      </div>
+
+      <ul className="habit-list">
         {habits.map((habit) => (
-          <li key={habit.name}>
-            {habit.name}
-            {habit.completedDates.includes(today) && <span> ✓ Done today</span>}
-            <span>
-              {" "}
-              Completed {habit.completedDates.length}{" "}
-              {habit.completedDates.length === 1 ? "time" : "times"}
-            </span>
-            <button onClick={() => deleteHabit(habit.name)}>Delete</button>
-            <button onClick={() => markDone(habit.name)}>Done Today</button>
+          <li key={habit.name} className="habit">
+            <div className="habit-info">
+              <span className="habit-name">{habit.name}</span>
+              <span className="habit-count">
+                Completed {habit.completedDates.length}{" "}
+                {habit.completedDates.length === 1 ? "time" : "times"}
+              </span>
+            </div>
+
+            {habit.completedDates.includes(today) && (
+              <span className="done-badge">✓ Done today</span>
+            )}
+
+            <div className="habit-actions">
+              <button className="btn-done" onClick={() => markDone(habit.name)}>
+                Done Today
+              </button>
+              <button
+                className="btn-delete"
+                onClick={() => deleteHabit(habit.name)}
+              >
+                Delete
+              </button>
+            </div>
           </li>
         ))}
       </ul>

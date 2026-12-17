@@ -1,0 +1,106 @@
+body {
+  background-color: #f4f4f8;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #222;
+}
+
+.app {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin-top: 0;
+  text-align: center;
+}
+
+/* Input + Add button */
+.add-habit {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.add-habit input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* Buttons */
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4f46e5;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+/* Habit list */
+.habit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.habit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.habit-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.habit-name {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.habit-count {
+  font-size: 13px;
+  color: #777;
+}
+
+.done-badge {
+  background-color: #dcfce7;
+  color: #15803d;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-done {
+  background-color: #16a34a;
+}
+
+.btn-delete {
+  background-color: transparent;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+}
